@@ -3,6 +3,28 @@
   "provider": "cloudinary",
   "videos": [
     {
+      "id": "2026-12-21-nature-scenery",
+      "date": "2026-12-21",
+      "category": "自然风景",
+      "title": "清晨金色沙漠沙丘",
+      "description": "黎明低角度阳光勾勒沙脊的明暗曲线，微风吹起薄沙雾，镜头缓慢前推微升。",
+      "duration": 10,
+      "publicId": "daily-videos/2026-12-21-nature-scenery",
+      "videoUrl": "https://res.cloudinary.com/vygsa5vd/video/upload/q_auto,w_1280,c_limit,f_mp4/v1797856685/daily-videos/2026-12-21-nature-scenery.mp4",
+      "posterUrl": "https://res.cloudinary.com/vygsa5vd/video/upload/so_2,w_960,h_540,c_fill,q_auto,f_jpg/v1797856685/daily-videos/2026-12-21-nature-scenery.jpg"
+    },
+    {
+      "id": "2026-12-21-natural-disaster",
+      "date": "2026-12-21",
+      "category": "自然灾害",
+      "title": "无人海岸海啸巨浪",
+      "description": "巨大水墙向无人岩石海岸逼近并拍岸，前景是礁石与退潮滩涂。",
+      "duration": 10,
+      "publicId": "daily-videos/2026-12-21-natural-disaster",
+      "videoUrl": "https://res.cloudinary.com/vygsa5vd/video/upload/q_auto,w_1280,c_limit,f_mp4/v1797856700/daily-videos/2026-12-21-natural-disaster.mp4",
+      "posterUrl": "https://res.cloudinary.com/vygsa5vd/video/upload/so_2,w_960,h_540,c_fill,q_auto,f_jpg/v1797856700/daily-videos/2026-12-21-natural-disaster.jpg"
+    },
+    {
       "category": "自然风景",
       "date": "2026-12-20",
       "description": "夕阳染红海面，海浪拍打礁石溅起浪花，海鸟在悬崖上空盘旋，崖顶野草随海风摇曳。",
