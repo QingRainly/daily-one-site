@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>一日一站 · 每天一个有用的网站</title>
+  <meta name="description" content="每天新建一个有实际用途的网站：实用工具、创作工具、学习教育、生活助手与数据可视化。">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="./">一日一站</a>
+      <a class="nav-link" href="#sites">全部网站</a>
+    </nav>
+    <div class="hero-inner">
+      <p class="eyebrow">DAILY ONE SITE</p>
+      <h1>每天一个<br>真正有用的网站</h1>
+      <p class="lede">不做空壳页面。每个网站打开就能用，或者能完整学到一件事情。</p>
+      <div class="stats" aria-label="网站统计">
+        <div><strong id="site-count">–</strong><span>已上线网站</span></div>
+        <div><strong id="category-count">–</strong><span>主题分类</span></div>
+        <div><strong>每日</strong><span>持续更新</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="sites" class="main">
+    <section class="toolbar" aria-label="筛选网站">
+      <label class="search">
+        <span>搜索</span>
+        <input id="search" type="search" placeholder="搜工具、主题或用途" autocomplete="off">
+      </label>
+      <div id="filters" class="filters" role="group" aria-label="按分类筛选"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>网站目录</h2>
+        <p id="result-text" aria-live="polite"></p>
+      </div>
+      <div id="site-grid" class="grid"></div>
+      <p id="empty" class="empty" hidden>没有找到匹配的网站，换个关键词试试。</p>
+    </section>
+
+    <section class="principles">
+      <h2>选题原则</h2>
+      <div class="principle-grid">
+        <article><h3>能直接用</h3><p>工具类网站必须完成一个明确任务，而不是只介绍功能。</p></article>
+        <article><h3>内容可靠</h3><p>涉及事实与数据时标注来源，不编造数字。</p></article>
+        <article><h3>尊重访客</h3><p>不收集个人信息，不放广告，手机和电脑都能顺畅使用。</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>一日一站 · 代码托管在 GitHub，部署在 Cloudflare Pages</p>
+  </footer>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

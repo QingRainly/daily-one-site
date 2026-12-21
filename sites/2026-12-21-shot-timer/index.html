@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>短剧分镜时长计算器 · 一日一站</title>
+<meta name="description" content="按台词字数、动作秒数和停顿估算短剧每个镜头与整集时长。">
+<style>
+:root{--bg:#f6f3ec;--ink:#18211d;--muted:#66706a;--card:#fffdf8;--line:#ded8ca;--accent:#0f766e;--warn:#b45309;--bad:#b91c1c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:#123c36;color:#fff;padding:20px clamp(18px,5vw,56px) 44px}header .wrap,main{max-width:1040px;margin:auto}a{color:inherit}.back{opacity:.85;text-decoration:none;font-size:14px}h1{font-size:clamp(32px,6vw,56px);line-height:1.12;margin:26px 0 10px}header p{max-width:680px;opacity:.9;margin:0}
+main{padding:30px clamp(18px,5vw,56px) 64px}.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:18px}.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}label{display:grid;gap:6px;font-size:14px;color:var(--muted)}input,textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 12px;width:100%}textarea{min-height:44px;resize:vertical}
+table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:13px;color:var(--muted);font-weight:650}td input{padding:8px}.num{width:92px}.dur{font-weight:750;white-space:nowrap}.remove{border:0;background:none;color:var(--bad);cursor:pointer;font:inherit;padding:8px 2px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}button.primary,button.secondary{font:inherit;cursor:pointer;border-radius:999px;padding:10px 18px}button.primary{background:var(--accent);border:1px solid var(--accent);color:#fff;font-weight:750}button.secondary{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.stat{border:1px solid var(--line);border-radius:16px;padding:16px}.stat strong{display:block;font-size:30px;line-height:1.15}.stat span{color:var(--muted);font-size:13px}.verdict{font-weight:750}.ok{color:var(--accent)}.over{color:var(--bad)}.note{color:var(--muted);font-size:14px}
+@media(max-width:720px){table,thead,tbody,tr,td{display:block}thead{display:none}tr{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}td{border:0;padding:6px 0}.num{width:100%}}
+:focus-visible{outline:3px solid #e9b44c;outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="back" href="../../">← 返回一日一站</a>
+<h1>短剧分镜时长计算器</h1>
+<p>把每镜的台词、动作和停顿填进去，拍之前先估算整集会不会超时。所有计算只在你的浏览器里完成。</p>
+</div></header>
+<main>
+<section class="panel settings" aria-label="全局设置">
+<label>目标整集时长（秒）<input id="target" type="number" min="1" value="180"></label>
+<label>台词速度（字/分钟）<input id="speed" type="number" min="60" max="600" value="240"></label>
+<label>每镜固定余量（秒）<input id="padding" type="number" min="0" step="0.5" value="0.5"></label>
+</section>
+
+<section class="panel" aria-label="分镜列表">
+<table>
+<thead><tr><th style="width:34%">镜头 / 台词</th><th>台词字数</th><th>动作（秒）</th><th>停顿（秒）</th><th>估算时长</th><th></th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<div class="actions">
+<button class="primary" id="add" type="button">＋ 添加镜头</button>
+<button class="secondary" id="copy" type="button">复制汇总</button>
+<button class="secondary" id="reset" type="button">恢复示例</button>
+</div>
+<p class="note">台词字数会自动统计中文、英文单词和数字；也可以直接改数字。普通对白约 220–260 字/分钟，情绪爆发或哭戏通常更慢。</p>
+</section>
+
+<section class="panel" aria-label="汇总">
+<div class="summary">
+<div class="stat"><strong id="total">0 秒</strong><span>整集估算时长</span></div>
+<div class="stat"><strong id="shots">0</strong><span>镜头数量</span></div>
+<div class="stat"><strong id="average">0 秒</strong><span>平均每镜</span></div>
+<div class="stat"><strong id="verdict" class="verdict ok">—</strong><span>与目标时长对比</span></div>
+</div>
+</section>
+</main>
+<script>
+const rowsEl=document.querySelector('#rows');
+const examples=[
+ {text:'螺小满：相公，我来报恩了。',action:2,pause:1},
+ {text:'陈阿贵：报恩可以，先把女婿试用合同签了。',action:3,pause:1},
+ {text:'蟹队长推门进来，举起钳子敬礼。',action:4,pause:0.5}
+];
+function countWords(text){
+  const cjk=(text.match(/[\u3400-\u9fff]/g)||[]).length;
+  const words=(text.replace(/[\u3400-\u9fff]/g,' ').match(/[A-Za-z0-9]+/g)||[]).length;
+  return cjk+words;
+}
+function fmt(seconds){
+  if(seconds<60)return `${seconds.toFixed(1)} 秒`;
+  const m=Math.floor(seconds/60),s=Math.round(seconds%60);
+  return `${m} 分 ${String(s).padStart(2,'0')} 秒`;
+}
+function addRow(data={text:'',action:2,pause:0.5}){
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td><textarea aria-label="镜头或台词" placeholder="写台词，或只写镜头动作"></textarea></td>
+  <td><input class="num chars" type="number" min="0" aria-label="台词字数"></td>
+  <td><input class="num action" type="number" min="0" step="0.5" aria-label="动作秒数"></td>
+  <td><input class="num pause" type="number" min="0" step="0.5" aria-label="停顿秒数"></td>
+  <td class="dur">0 秒</td>
+  <td><button class="remove" type="button">删除</button></td>`;
+  const text=tr.querySelector('textarea'),chars=tr.querySelector('.chars');
+  text.value=data.text;chars.value=countWords(data.text);
+  tr.querySelector('.action').value=data.action;
+  tr.querySelector('.pause').value=data.pause;
+  text.addEventListener('input',()=>{chars.value=countWords(text.value);calculate();});
+  tr.querySelectorAll('input').forEach(el=>el.addEventListener('input',calculate));
+  tr.querySelector('.remove').addEventListener('click',()=>{tr.remove();calculate();});
+  rowsEl.append(tr);
+}
+function calculate(){
+  const speed=Math.max(60,Number(document.querySelector('#speed').value)||240);
+  const padding=Math.max(0,Number(document.querySelector('#padding').value)||0);
+  const target=Math.max(1,Number(document.querySelector('#target').value)||180);
+  let total=0;const rows=[...rowsEl.children];
+  rows.forEach(tr=>{
+    const chars=Math.max(0,Number(tr.querySelector('.chars').value)||0);
+    const action=Math.max(0,Number(tr.querySelector('.action').value)||0);
+    const pause=Math.max(0,Number(tr.querySelector('.pause').value)||0);
+    const duration=chars/speed*60+action+pause+padding;
+    tr.querySelector('.dur').textContent=fmt(duration);
+    total+=duration;
+  });
+  document.querySelector('#total').textContent=fmt(total);
+  document.querySelector('#shots').textContent=rows.length;
+  document.querySelector('#average').textContent=rows.length?fmt(total/rows.length):'0 秒';
+  const diff=total-target,verdict=document.querySelector('#verdict');
+  verdict.textContent=diff<=0?`还剩 ${fmt(-diff)}`:`超出 ${fmt(diff)}`;
+  verdict.className=`verdict ${diff<=0?'ok':'over'}`;
+  return{total,rows:rows.length,target};
+}
+function reset(){rowsEl.replaceChildren();examples.forEach(addRow);calculate();}
+document.querySelector('#add').addEventListener('click',()=>{addRow();calculate();});
+document.querySelector('#reset').addEventListener('click',reset);
+['target','speed','padding'].forEach(id=>document.querySelector('#'+id).addEventListener('input',calculate));
+document.querySelector('#copy').addEventListener('click',async event=>{
+  const {total,rows,target}=calculate();
+  const text=`短剧分镜估算：共 ${rows} 镜，整集约 ${fmt(total)}，目标 ${fmt(target)}。`;
+  try{await navigator.clipboard.writeText(text);event.target.textContent='已复制';}
+  catch{event.target.textContent=text;}
+  setTimeout(()=>event.target.textContent='复制汇总',1800);
+});
+reset();
+</script>
+</body>
+</html>
