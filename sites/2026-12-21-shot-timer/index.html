@@ -6,10 +6,10 @@
 <title>短剧分镜时长计算器 · 一日一站</title>
 <meta name="description" content="按台词字数、动作秒数和停顿估算短剧每个镜头与整集时长。">
 <style>
-:root{--bg:#fafafa;--surface:#fff;--ink:#111;--muted:#6b6b6b;--faint:#9a9a9a;--line:#e6e6e6;--line-strong:#d4d4d4;--bad:#b91c1c}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+:root{--bg:#f4f8ff;--surface:#fff;--ink:#0f1f3d;--muted:#5b6b84;--faint:#93a5bf;--line:#dbe7f7;--line-strong:#bcd3f2;--blue:#2563eb;--blue-dark:#1d4ed8;--blue-soft:#e8f1fe;--bad:#b91c1c;--shadow:0 10px 30px rgba(37,99,235,.10),0 2px 8px rgba(15,31,61,.06)}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:radial-gradient(820px 420px at 85% -80px,rgba(59,130,246,.16),transparent 60%),var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-.topbar{display:flex;justify-content:space-between;align-items:center;height:60px;padding:0 clamp(20px,5vw,56px);border-bottom:1px solid var(--line);font-size:14px}
+.topbar{display:flex;justify-content:space-between;align-items:center;height:64px;padding:0 clamp(20px,5vw,56px);border-bottom:1px solid var(--line);background:rgba(244,248,255,.9);backdrop-filter:blur(12px);font-size:14px;position:sticky;top:0;z-index:10}
 .topbar .brand{font-weight:600;letter-spacing:.14em}.topbar .back{color:var(--muted)}.topbar .back:hover{color:var(--ink)}
 header .wrap,main{max-width:1040px;margin:auto;padding-left:clamp(20px,5vw,56px);padding-right:clamp(20px,5vw,56px)}
 header{padding:clamp(56px,9vw,96px) 0 48px;border-bottom:1px solid var(--line)}
@@ -17,39 +17,39 @@ header{padding:clamp(56px,9vw,96px) 0 48px;border-bottom:1px solid var(--line)}
 h1{font-size:clamp(36px,6vw,60px);font-weight:600;line-height:1.15;letter-spacing:-.02em;margin:0 0 18px}
 header p{max-width:600px;color:var(--muted);margin:0;font-size:16px}
 main{padding-top:48px;padding-bottom:88px}
-.panel{padding:0 0 40px;margin-bottom:40px;border-bottom:1px solid var(--line)}
-.panel:last-child{border-bottom:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:32px;margin-bottom:22px}
 .settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px}
 label{display:grid;gap:8px;font-size:12px;letter-spacing:.16em;color:var(--muted)}
-input,textarea{font:inherit;font-size:16px;letter-spacing:0;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line-strong);border-radius:0;padding:8px 2px;width:100%;outline:none;transition:border-color .15s}
-input:focus,textarea:focus{border-bottom-color:var(--ink)}
+input,textarea{font:inherit;font-size:16px;letter-spacing:0;color:var(--ink);background:#fff;border:1px solid var(--line-strong);border-radius:12px;padding:11px 14px;width:100%;outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
 textarea{min-height:42px;resize:vertical;line-height:1.55}
 table{width:100%;border-collapse:collapse}
 th,td{padding:14px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{font-size:12px;letter-spacing:.16em;color:var(--faint);font-weight:500}
-td input{padding:6px 2px}.num{width:84px;font-variant-numeric:tabular-nums}
+td input{padding:9px 12px}.num{width:84px;font-variant-numeric:tabular-nums}
 .dur{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;padding-top:20px}
 .remove{border:0;background:none;color:var(--faint);cursor:pointer;font:inherit;font-size:14px;padding:12px 2px}
 .remove:hover{color:var(--bad)}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 button.primary,button.secondary{font:inherit;font-size:14px;cursor:pointer;padding:11px 22px;border-radius:999px;transition:background .15s,color .15s,border-color .15s}
-button.primary{background:var(--ink);border:1px solid var(--ink);color:#fff}
-button.primary:hover{background:#333}
-button.secondary{background:transparent;border:1px solid var(--line-strong);color:var(--ink)}
-button.secondary:hover{border-color:var(--ink)}
+button.primary{background:var(--blue);border:1px solid var(--blue);color:#fff;box-shadow:0 10px 24px rgba(37,99,235,.30)}
+button.primary:hover{background:var(--blue-dark);border-color:var(--blue-dark)}
+button.secondary{background:#fff;border:1px solid var(--line-strong);color:var(--blue-dark)}
+button.secondary:hover{border-color:var(--blue);background:var(--blue-soft)}
 .note{color:var(--faint);font-size:13px;margin:22px 0 0}
 .summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0}
 .stat{padding:4px 28px;border-left:1px solid var(--line)}
 .stat:first-child{padding-left:0;border-left:0}
 .stat strong{display:block;font-size:34px;font-weight:600;line-height:1.2;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .stat span{color:var(--faint);font-size:12px;letter-spacing:.16em}
-.ok{color:var(--ink)}.over{color:var(--bad)}
+.ok{color:var(--blue-dark)}.over{color:var(--bad)}
 @media(max-width:720px){
  table,thead,tbody,tr,td{display:block}thead{display:none}
  tr{padding:18px 0;border-bottom:1px solid var(--line)}td{border:0;padding:6px 0}.num{width:100%}
  .stat{padding:14px 0;border-left:0;border-top:1px solid var(--line)}.stat:first-child{border-top:0}
 }
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+footer{max-width:1040px;margin:auto;padding:8px clamp(20px,5vw,56px) 44px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;letter-spacing:.08em;color:var(--faint)}
 </style>
 </head>
 <body>
@@ -88,6 +88,7 @@ button.secondary:hover{border-color:var(--ink)}
 </div>
 </section>
 </main>
+<footer><span>一日一站 · Rain&amp;Muse</span><span>daily-one-site.pages.dev</span></footer>
 <script>
 const rowsEl=document.querySelector('#rows');
 const examples=[
