@@ -65,6 +65,22 @@ function renderSites() {
   resultText.textContent = `共 ${visible.length} 个`;
 }
 
+function renderLatest(site) {
+  if (!site) return;
+  const set = (selector, text) => { document.querySelector(selector).textContent = text; };
+  set('#preview-meta', `${site.category} · ${site.date}`);
+  set('#preview-title', site.title);
+  set('#preview-desc', site.description);
+  set('#preview-url', `daily-one-site.pages.dev/${site.path}`);
+  set('#featured-date', site.date);
+  set('#featured-category', site.category);
+  set('#featured-title', site.title);
+  set('#featured-desc', site.description);
+  for (const selector of ['#preview-link', '#featured-card', '#header-cta', '#hero-cta']) {
+    document.querySelector(selector).href = site.path;
+  }
+}
+
 async function loadSites() {
   try {
     const response = await fetch('data/sites.json', { cache: 'no-cache' });
@@ -72,7 +88,9 @@ async function loadSites() {
     sites = await response.json();
     sites.sort((a, b) => b.date.localeCompare(a.date));
     document.querySelector('#site-count').textContent = sites.length;
+    document.querySelector('#stat-sites').textContent = sites.length;
     document.querySelector('#category-count').textContent = new Set(sites.map(site => site.category)).size;
+    renderLatest(sites[0]);
     renderFilters();
     renderSites();
   } catch (error) {
@@ -82,4 +100,5 @@ async function loadSites() {
 }
 
 searchEl.addEventListener('input', renderSites);
+document.querySelector('#year').textContent = new Date().getFullYear();
 loadSites();
