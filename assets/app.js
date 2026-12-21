@@ -32,30 +32,33 @@ function renderSites() {
   });
 
   grid.replaceChildren(...visible.map(site => {
-    const card = document.createElement('article');
-    card.className = 'card';
+    const row = document.createElement('a');
+    row.className = 'site-row';
+    row.href = site.path;
 
-    const meta = document.createElement('div');
-    meta.className = 'meta';
     const date = document.createElement('time');
     date.dateTime = site.date;
     date.textContent = site.date;
-    const tag = document.createElement('span');
-    tag.className = 'tag';
-    tag.textContent = site.category;
-    meta.append(date, tag);
 
+    const body = document.createElement('div');
+    body.className = 'body';
     const title = document.createElement('h3');
     title.textContent = site.title;
     const description = document.createElement('p');
     description.textContent = site.description;
-    const link = document.createElement('a');
-    link.className = 'open';
-    link.href = site.path;
-    link.textContent = '打开网站';
+    body.append(title, description);
 
-    card.append(meta, title, description, link);
-    return card;
+    const category = document.createElement('span');
+    category.className = 'category';
+    category.textContent = site.category;
+
+    const arrow = document.createElement('span');
+    arrow.className = 'arrow';
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = '→';
+
+    row.append(date, body, category, arrow);
+    return row;
   }));
 
   emptyEl.hidden = visible.length > 0;
