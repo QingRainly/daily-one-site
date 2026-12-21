@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>每日视频 — 一日一站</title>
+  <meta name="description" content="每天两条10秒自然视频：一条自然风景，一条自然灾害。写实电影感，带原生环境声。">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="videos.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../" aria-label="一日一站首页">
+      <span class="brand-mark" aria-hidden="true">一</span>
+      <span class="brand-text">一日一站<small>DAILY ONE SITE</small></span>
+    </a>
+    <nav aria-label="主导航">
+      <a href="../">今日网站</a>
+      <a href="./" aria-current="page">每日视频</a>
+      <a href="../#index">网站索引</a>
+    </nav>
+    <a class="header-cta" href="../">返回主站</a>
+  </header>
+
+  <main>
+    <section class="video-hero">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Daily Videos · 每天两条</p>
+      <h1>每日视频</h1>
+      <p class="lede">每天一条自然风景、一条自然灾害，每条10秒。写实电影感单镜头，带原生环境声。</p>
+      <dl class="video-stats">
+        <div><dt>已上线</dt><dd><span id="video-count">–</span> 条</dd></div>
+        <div><dt>更新频率</dt><dd>每日两条</dd></div>
+        <div><dt>单条时长</dt><dd>10 秒</dd></div>
+        <div><dt>画质</dt><dd>720P</dd></div>
+      </dl>
+    </section>
+
+    <section class="player-card" aria-label="视频播放器">
+      <div class="player-wrap">
+        <video id="player" controls playsinline preload="metadata"></video>
+        <div class="player-placeholder" id="player-placeholder">
+          <span class="play-mark" aria-hidden="true">▶</span>
+          <p>选择下方任意一条视频开始播放</p>
+        </div>
+      </div>
+      <div class="player-info">
+        <p class="player-meta"><span id="now-date">—</span><span class="sep" aria-hidden="true">/</span><span id="now-category">—</span></p>
+        <h2 id="now-title">正在加载…</h2>
+        <p id="now-desc"></p>
+        <div class="player-actions">
+          <button class="btn btn-ghost" id="prev-btn" type="button">← 上一条</button>
+          <button class="btn btn-primary" id="next-btn" type="button">下一条 →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section video-library">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Library</p>
+          <h2>全部视频</h2>
+        </div>
+        <p class="result-text" id="result-text" aria-live="polite"></p>
+      </div>
+      <div class="toolbar">
+        <label class="search">
+          <span class="visually-hidden">搜索视频</span>
+          <input id="search" type="search" placeholder="搜索雪山、火山、极光…" autocomplete="off">
+        </label>
+        <div class="filters" role="group" aria-label="按分类筛选">
+          <button class="filter" type="button" data-filter="全部" aria-pressed="true">全部</button>
+          <button class="filter" type="button" data-filter="自然风景" aria-pressed="false">自然风景</button>
+          <button class="filter" type="button" data-filter="自然灾害" aria-pressed="false">自然灾害</button>
+        </div>
+      </div>
+      <div id="video-grid" class="video-grid"></div>
+      <p id="empty" class="empty" hidden>没有找到匹配的视频。</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../">
+          <span class="brand-mark" aria-hidden="true">一</span>
+          <span class="brand-text">一日一站<small>DAILY ONE SITE</small></span>
+        </a>
+        <p>每天一个有用的网站，<br>每天两条自然视频。</p>
+      </div>
+      <nav aria-label="页脚导航">
+        <h3>导航</h3>
+        <a href="../">今日网站</a>
+        <a href="./">每日视频</a>
+        <a href="../#index">网站索引</a>
+      </nav>
+      <nav aria-label="视频分类">
+        <h3>分类</h3>
+        <span>自然风景</span>
+        <span>自然灾害</span>
+      </nav>
+      <nav aria-label="项目链接">
+        <h3>项目</h3>
+        <a href="https://github.com/QingRainly/daily-one-site" rel="noopener">GitHub 仓库</a>
+        <span>Cloudinary 视频分发</span>
+        <span>Cloudflare Pages 部署</span>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> 一日一站 · Rain&amp;Muse</span>
+      <span>daily-one-site.pages.dev/videos</span>
+    </div>
+  </footer>
+  <script src="videos.js" defer></script>
+</body>
+</html>

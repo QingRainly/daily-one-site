@@ -1,0 +1,59 @@
+.video-hero{padding:clamp(48px,7vw,84px) 0 36px}
+.video-hero h1{font-size:clamp(42px,6vw,68px)}
+.video-stats{display:grid;grid-template-columns:repeat(4,1fr);margin:40px 0 0;background:var(--surface);
+  border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.video-stats div{padding:22px 26px;border-left:1px solid var(--line)}
+.video-stats div:first-child{border-left:0}
+.video-stats dt{font-size:12px;letter-spacing:.18em;color:var(--faint)}
+.video-stats dd{margin:6px 0 0;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.player-card{display:grid;grid-template-columns:1.65fr 1fr;gap:0;background:var(--surface);
+  border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-lg);overflow:hidden}
+.player-wrap{position:relative;background:#0b1b36;aspect-ratio:16/9}
+.player-wrap video{width:100%;height:100%;display:block;object-fit:contain;background:#0b1b36}
+.player-placeholder{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;
+  color:#dbeafe;text-align:center;padding:24px;background:linear-gradient(135deg,#12315f,#2563eb 70%,#0ea5e9)}
+.player-placeholder[hidden]{display:none}
+.play-mark{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);font-size:26px;padding-left:4px}
+.player-placeholder p{margin:0;font-size:15px}
+.player-info{padding:clamp(28px,4vw,44px);display:flex;flex-direction:column}
+.player-meta{margin:0 0 14px;font-size:12px;letter-spacing:.22em;color:var(--faint);
+  display:flex;gap:12px;font-variant-numeric:tabular-nums}
+.player-info h2{font-size:clamp(26px,3vw,36px)}
+.player-info>p:not(.player-meta){color:var(--muted);margin:16px 0 0}
+.player-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:36px}
+.player-actions .btn{padding:12px 22px;font-size:14px;cursor:pointer;font-family:inherit}
+.video-library{padding-bottom:8px}
+.video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:26px}
+.video-card{text-align:left;font:inherit;cursor:pointer;background:var(--surface);color:var(--ink);
+  border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;padding:0;
+  transition:transform .15s,box-shadow .15s,border-color .15s}
+.video-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--line-strong)}
+.video-card[aria-current="true"]{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft),var(--shadow)}
+.thumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#dbeafe,#93c5fd);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .duration{position:absolute;right:12px;bottom:12px;background:rgba(11,27,54,.78);color:#fff;
+  font-size:12px;font-variant-numeric:tabular-nums;padding:3px 9px;border-radius:999px}
+.thumb .card-play{position:absolute;left:12px;bottom:12px;display:grid;place-items:center;
+  width:38px;height:38px;border-radius:50%;background:rgba(37,99,235,.92);color:#fff;font-size:14px;padding-left:2px;
+  box-shadow:0 8px 18px rgba(37,99,235,.35)}
+.card-body{padding:20px 22px 24px}
+.card-meta{margin:0 0 8px;font-size:12px;letter-spacing:.18em;color:var(--faint);
+  display:flex;gap:10px;font-variant-numeric:tabular-nums}
+.card-body h3{margin:0;font-size:19px;font-weight:600;letter-spacing:-.01em}
+.card-body p:last-child{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.65;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--blue-soft);
+  color:var(--blue-dark);letter-spacing:.08em}
+.badge.disaster{background:#fef3c7;color:#92400e}
+@media(max-width:980px){
+  .player-card{grid-template-columns:1fr}
+  .video-grid{grid-template-columns:repeat(2,1fr)}
+  .video-stats{grid-template-columns:repeat(2,1fr)}
+  .video-stats div:nth-child(3){border-left:0;border-top:1px solid var(--line)}
+  .video-stats div:nth-child(4){border-top:1px solid var(--line)}
+}
+@media(max-width:620px){
+  .video-grid{grid-template-columns:1fr}
+  .player-actions .btn{flex:1;justify-content:center}
+}

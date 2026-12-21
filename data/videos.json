@@ -1,0 +1,94 @@
+{
+  "cloudName": "vygsa5vd",
+  "provider": "cloudinary",
+  "videos": [
+    {
+      "category": "自然风景",
+      "date": "2026-12-20",
+      "description": "夕阳染红海面，海浪拍打礁石溅起浪花，海鸟在悬崖上空盘旋，崖顶野草随海风摇曳。",
+      "duration": 10,
+      "id": "2026-12-20-nature-scenery",
+      "posterUrl": "https://res.cloudinary.com/vygsa5vd/video/upload/so_2,w_960,h_540,c_fill,q_auto,f_jpg/v1797853822/daily-videos/2026-12-20-nature-scenery.jpg",
+      "publicId": "daily-videos/2026-12-20-nature-scenery",
+      "title": "海岸悬崖日落",
+      "videoUrl": "https://res.cloudinary.com/vygsa5vd/video/upload/q_auto,w_1280,c_limit,f_mp4/v1797853822/daily-videos/2026-12-20-nature-scenery.mp4"
+    },
+    {
+      "category": "自然灾害",
+      "date": "2026-12-20",
+      "description": "无人高山雪坡上，雪层从山脊崩裂，雪浪裹挟雪雾沿坡奔涌，前景是覆雪松林与岩石。",
+      "duration": 10,
+      "id": "2026-12-20-natural-disaster",
+      "posterUrl": "https://res.cloudinary.com/vygsa5vd/video/upload/so_2,w_960,h_540,c_fill,q_auto,f_jpg/v1797853842/daily-videos/2026-12-20-natural-disaster.jpg",
+      "publicId": "daily-videos/2026-12-20-natural-disaster",
+      "title": "高山雪崩",
+      "videoUrl": "https://res.cloudinary.com/vygsa5vd/video/upload/q_auto,w_1280,c_limit,f_mp4/v1797853842/daily-videos/2026-12-20-natural-disaster.mp4"
+    },
+    {
+      "category": "自然风景",
+      "date": "2026-12-19",
+      "description": "清晨的宽幅瀑布倾泻入翡翠色水潭，阳光穿过树冠形成光柱，水雾缓缓升腾。",
+      "duration": 10,
+      "id": "2026-12-19-nature-scenery",
+      "posterUrl": "https://res.cloudinary.com/vygsa5vd/video/upload/so_2,w_960,h_540,c_fill,q_auto,f_jpg/v1797853855/daily-videos/2026-12-19-nature-scenery.jpg",
+      "publicId": "daily-videos/2026-12-19-nature-scenery",
+      "title": "热带雨林瀑布",
+      "videoUrl": "https://res.cloudinary.com/vygsa5vd/video/upload/q_auto,w_1280,c_limit,f_mp4/v1797853855/daily-videos/2026-12-19-nature-scenery.mp4"
+    },
+    {
+      "category": "自然灾害",
+      "date": "2026-12-19",
+      "description": "无人开阔草原上，灰白色漏斗云垂落地面卷起尘土草屑，雷暴云翻滚，野草被狂风压弯。",
+      "duration": 10,
+      "id": "2026-12-19-natural-disaster",
+      "posterUrl": "https://res.cloudinary.com/vygsa5vd/video/upload/so_2,w_960,h_540,c_fill,q_auto,f_jpg/v1797853865/daily-videos/2026-12-19-natural-disaster.jpg",
+      "publicId": "daily-videos/2026-12-19-natural-disaster",
+      "title": "草原巨型龙卷风",
+      "videoUrl": "https://res.cloudinary.com/vygsa5vd/video/upload/q_auto,w_1280,c_limit,f_mp4/v1797853865/daily-videos/2026-12-19-natural-disaster.mp4"
+    },
+    {
+      "category": "自然风景",
+      "date": "2026-12-18",
+      "description": "极地雪原夜空下，绿紫色极光光带流动，覆雪松树与雪丘反射着微光。",
+      "duration": 10,
+      "id": "2026-12-18-nature-scenery",
+      "posterUrl": "https://res.cloudinary.com/vygsa5vd/video/upload/so_2,w_960,h_540,c_fill,q_auto,f_jpg/v1797853875/daily-videos/2026-12-18-nature-scenery.jpg",
+      "publicId": "daily-videos/2026-12-18-nature-scenery",
+      "title": "极地雪原极光",
+      "videoUrl": "https://res.cloudinary.com/vygsa5vd/video/upload/q_auto,w_1280,c_limit,f_mp4/v1797853875/daily-videos/2026-12-18-nature-scenery.mp4"
+    },
+    {
+      "category": "自然灾害",
+      "date": "2026-12-18",
+      "description": "无人荒漠平原远处，沉重的橙褐色沙墙缓慢推压，前景是干裂土地与枯灌木。",
+      "duration": 10,
+      "id": "2026-12-18-natural-disaster",
+      "posterUrl": "https://res.cloudinary.com/vygsa5vd/video/upload/so_2,w_960,h_540,c_fill,q_auto,f_jpg/v1797853889/daily-videos/2026-12-18-natural-disaster.jpg",
+      "publicId": "daily-videos/2026-12-18-natural-disaster",
+      "title": "荒漠沙尘暴",
+      "videoUrl": "https://res.cloudinary.com/vygsa5vd/video/upload/q_auto,w_1280,c_limit,f_mp4/v1797853889/daily-videos/2026-12-18-natural-disaster.mp4"
+    },
+    {
+      "category": "自然风景",
+      "date": "2026-12-17",
+      "description": "清晨雪山与高山湖泊，薄雾云海之间，朝阳金光洒在雪峰与湖面倒影上。",
+      "duration": 10,
+      "id": "2026-12-17-nature-scenery",
+      "posterUrl": "https://res.cloudinary.com/vygsa5vd/video/upload/so_2,w_960,h_540,c_fill,q_auto,f_jpg/v1797853900/daily-videos/2026-12-17-nature-scenery.jpg",
+      "publicId": "daily-videos/2026-12-17-nature-scenery",
+      "title": "雪山湖泊清晨云海",
+      "videoUrl": "https://res.cloudinary.com/vygsa5vd/video/upload/q_auto,w_1280,c_limit,f_mp4/v1797853900/daily-videos/2026-12-17-nature-scenery.mp4"
+    },
+    {
+      "category": "自然灾害",
+      "date": "2026-12-17",
+      "description": "黄昏无人荒野中火山喷发，熔岩喷泉与熔岩流沿山坡蔓延，火山灰柱升入天空。",
+      "duration": 10,
+      "id": "2026-12-17-natural-disaster",
+      "posterUrl": "https://res.cloudinary.com/vygsa5vd/video/upload/so_2,w_960,h_540,c_fill,q_auto,f_jpg/v1797853909/daily-videos/2026-12-17-natural-disaster.jpg",
+      "publicId": "daily-videos/2026-12-17-natural-disaster",
+      "title": "黄昏火山喷发",
+      "videoUrl": "https://res.cloudinary.com/vygsa5vd/video/upload/q_auto,w_1280,c_limit,f_mp4/v1797853909/daily-videos/2026-12-17-natural-disaster.mp4"
+    }
+  ]
+}
