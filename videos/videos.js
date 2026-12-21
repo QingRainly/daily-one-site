@@ -113,12 +113,30 @@ function step(delta) {
   document.querySelector(".player-card").scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
+async function loadIndex() {
+  // The live index lives in Cloudinary so daily publishing needs no GitHub
+  // write. The copy in this repository is only a fallback.
+  const sources = [
+    `https://res.cloudinary.com/vygsa5vd/raw/upload/daily-videos/videos-index.json?t=${Date.now()}`,
+    "../data/videos.json",
+  ];
+  for (const source of sources) {
+    try {
+      const response = await fetch(source, { cache: "no-store" });
+      if (!response.ok) continue;
+      const data = await response.json();
+      if (Array.isArray(data.videos) && data.videos.length) return data;
+    } catch (error) {
+      // Try the next source.
+    }
+  }
+  throw new Error("video index unavailable");
+}
+
 async function init() {
   $("year").textContent = new Date().getFullYear();
   try {
-    const response = await fetch("../data/videos.json", { cache: "no-cache" });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const data = await response.json();
+    const data = await loadIndex();
     state.cloudName = data.cloudName || "";
     state.videos = Array.isArray(data.videos) ? data.videos : [];
   } catch (error) {
